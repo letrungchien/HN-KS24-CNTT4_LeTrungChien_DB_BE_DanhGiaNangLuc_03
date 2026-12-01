@@ -1,1 +1,7 @@
 -- F3. Khách mua nhiều vé (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
+select c.full_name, c.email,sum(b.quantity) as tong_ve
+from customers c
+join bookings b on b.customer_id=c.id
+group by c.full_name, c.email
+having sum(b.quantity) > 6
+order by tong_ve desc ,c.email asc
